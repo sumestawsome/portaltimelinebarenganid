@@ -1,4 +1,4 @@
-import { BookOpen, Calendar, Compass, Layers } from 'lucide-react';
+import { ArrowLeft, BookOpen, Calendar, Compass, Layers } from 'lucide-react';
 import { Badge } from '@/components/ui';
 import { cn } from '@/lib/cn';
 
@@ -41,7 +41,14 @@ export default function BlogHeader({
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-600 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 shrink-0">
+            <a
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 text-slate-700 px-3 py-2 font-semibold transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Kembali ke Portal Timeline</span>
+            </a>
             <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F6F9] border border-slate-200 px-3 py-2 font-medium">
               <Layers className="w-3.5 h-3.5 text-[#023E8A]" />
               Laravel 12 + React 19

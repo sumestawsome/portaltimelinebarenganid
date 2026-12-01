@@ -1,18 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <title>Barengan.id Learning Web — Bedah Kode & Alur Kerja Tim</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barengan.id — Portal Timeline, To-Do &amp; Tutorial Tim (28 Nov – 3 Des 2026)</title>
+
+  <!-- Google Fonts: Sora (Font Tunggal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sora', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#023E8A',
+              hover: '#0353A4',
+              soft: '#EFF6FF',
+            },
+            canvas: '#F4F6F9',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./css/custom.css" />
+</head>
+<body class="bg-[#F4F6F9] text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Utility Header Portal & Tautan Bedah Kode -->
+  <nav aria-label="Navigasi Portal Utama" class="bg-white border-b border-slate-200">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs text-slate-600">
+        <span class="rounded-full bg-[#EBF3FE] text-[#023E8A] px-2.5 py-0.5 font-semibold">
+          Barengan.id Hub
+        </span>
+        <span class="hidden sm:inline font-medium">
+          Portal Timeline Tim, Laporan QA &amp; Pembelajaran Kode
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/tutorial1.html"
+          class="clean-btn h-8 px-3 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5"
+        >
+          <span>Panduan Tim</span>
+        </a>
+        <a
+          href="/progress.html"
+          class="clean-btn h-8 px-3 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5"
+        >
+          <span>Laporan Progres</span>
+        </a>
+        <a
+          href="/review.html"
+          class="clean-btn h-8 px-3.5 bg-[#023E8A] hover:bg-[#022F6B] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+        >
+          <span>Bedah Kode &amp; Engineering Log &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Main Root Container -->
+  <div id="app" class="flex-1 flex flex-col"></div>
+
+  <!-- Task Detail Modal Container -->
+  <div id="modal-root" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-2 sm:p-4 overflow-y-auto"></div>
+
+  <!-- Data Scripts (Global Registration for file:// & Cloudflare Pages compatibility) -->
+  <script src="./js/data/config.js"></script>
+  <script src="./js/data/leader.js"></script>
+  <script src="./js/data/be1.js"></script>
+  <script src="./js/data/be2.js"></script>
+  <script src="./js/data/fe1.js"></script>
+  <script src="./js/data/fe2.js"></script>
+
+  <!-- Core Application Logic -->
+  <script src="./js/app.js"></script>
+</body>
 </html>
