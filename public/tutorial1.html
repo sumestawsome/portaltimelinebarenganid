@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Kolaborasi GitHub Tim | Barengan.id Portal</title>
+
+  <!-- Google Fonts: Sora (Font Tunggal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sora', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#023E8A',
+              hover: '#022F6B',
+              soft: '#EBF3FE',
+            },
+            canvas: '#F4F6F9',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./css/custom.css" />
+</head>
+<body class="bg-[#F4F6F9] text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Sticky Navbar -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[#023E8A] text-white flex items-center justify-center font-extrabold text-base shrink-0">
+          B
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 whitespace-nowrap">
+              Barengan<span class="text-[#023E8A]">.id</span>
+            </span>
+            <span class="hidden sm:inline-flex rounded-full bg-[#EBF3FE] text-[#023E8A] px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+              Panduan Tim
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a
+        href="./index.html"
+        class="clean-btn inline-flex items-center gap-2 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 text-slate-700 h-9 px-3.5 text-xs sm:text-sm font-semibold shrink-0"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span class="hidden sm:inline">Kembali ke Portal</span>
+        <span class="sm:hidden">Portal</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Article Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+    <!-- Article Hero -->
+    <article class="surface-card p-6 sm:p-8">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EBF3FE] text-[#023E8A] px-3 py-1 text-xs font-semibold">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          Tutorial Pemula
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-semibold">
+          Alur Collaborator Langsung (Tanpa Fork)
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-snug mb-3">
+        Panduan Santai Kolaborasi GitHub untuk Tim Barengan.id
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+        Baru pertama kali kerja bareng di satu repositori GitHub? Tenang saja, alurnya kita buat sesederhana mungkin.
+        Kamu tidak perlu repot melakukan Fork atau menyambungkan banyak remote. Karena seluruh anggota sudah diundang langsung sebagai
+        <strong>Collaborator</strong> di repositori <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold text-xs sm:text-sm">sumestawsome/barengan.id</code>,
+        kamu tinggal terima undangan, unduh project, kerjakan tugas di branch masing-masing, lalu ajukan Pull Request ke branch <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold text-xs sm:text-sm">dev</code>.
+      </p>
+
+      <!-- Branch Mapping Box -->
+      <div class="rounded-xl bg-[#F4F6F9] border border-slate-200 p-4 sm:p-5">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 mb-3">
+          <i data-lucide="git-branch" class="w-4 h-4 text-[#023E8A]"></i>
+          <span>Daftar Nama Branch Pribadi Sesuai Role Kamu</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <span class="font-semibold text-slate-700">BE1 (SeputraUtama)</span>
+            <code class="rounded-full bg-sky-50 text-sky-700 px-2.5 py-0.5 text-xs font-bold">be1-seputra</code>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <span class="font-semibold text-slate-700">BE2 (LesmanaBren)</span>
+            <code class="rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-0.5 text-xs font-bold">be2-lesmana</code>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <span class="font-semibold text-slate-700">FE1 (Dina)</span>
+            <code class="rounded-full bg-indigo-50 text-indigo-700 px-2.5 py-0.5 text-xs font-bold">fe1-dina</code>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <span class="font-semibold text-slate-700">FE2 (Lauren)</span>
+            <code class="rounded-full bg-amber-50 text-amber-700 px-2.5 py-0.5 text-xs font-bold">fe2-lauren</code>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Table of Contents -->
+    <nav aria-label="Daftar Isi Panduan" class="surface-card p-5 sm:p-6">
+      <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+        <i data-lucide="list-ordered" class="w-4 h-4 text-[#023E8A]"></i>
+        <span>Daftar Isi Langkah</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+        <a href="#langkah-1" class="rounded-lg border border-slate-200 px-3.5 py-2.5 font-medium text-slate-700 hover:border-[#023E8A] hover:bg-[#EBF3FE]/60 hover:text-[#023E8A] transition-colors flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[#EBF3FE] text-[#023E8A] font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">1</span>
+          <span>Terima Undangan Kolaborator</span>
+        </a>
+        <a href="#langkah-2" class="rounded-lg border border-slate-200 px-3.5 py-2.5 font-medium text-slate-700 hover:border-[#023E8A] hover:bg-[#EBF3FE]/60 hover:text-[#023E8A] transition-colors flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[#EBF3FE] text-[#023E8A] font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">2</span>
+          <span>Download Project &amp; Buat Branch Pribadi</span>
+        </a>
+        <a href="#langkah-3" class="rounded-lg border border-slate-200 px-3.5 py-2.5 font-medium text-slate-700 hover:border-[#023E8A] hover:bg-[#EBF3FE]/60 hover:text-[#023E8A] transition-colors flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[#EBF3FE] text-[#023E8A] font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">3</span>
+          <span>Kerjakan Tugas &amp; Simpan File</span>
+        </a>
+        <a href="#langkah-4" class="rounded-lg border border-slate-200 px-3.5 py-2.5 font-medium text-slate-700 hover:border-[#023E8A] hover:bg-[#EBF3FE]/60 hover:text-[#023E8A] transition-colors flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[#EBF3FE] text-[#023E8A] font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">4</span>
+          <span>Kirim Perubahan ke GitHub (Commit &amp; Push)</span>
+        </a>
+        <a href="#langkah-5" class="rounded-lg border border-slate-200 px-3.5 py-2.5 font-medium text-slate-700 hover:border-[#023E8A] hover:bg-[#EBF3FE]/60 hover:text-[#023E8A] transition-colors flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[#EBF3FE] text-[#023E8A] font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">5</span>
+          <span>Ajukan Pull Request ke Branch dev</span>
+        </a>
+        <a href="#rutinitas-harian" class="rounded-lg border border-slate-200 px-3.5 py-2.5 font-medium text-slate-700 hover:border-[#023E8A] hover:bg-[#EBF3FE]/60 hover:text-[#023E8A] transition-colors flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0">
+            <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+          </span>
+          <span>Rutinitas Harian Sebelum Ngoding</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- LANGKAH 1 -->
+    <section id="langkah-1" class="surface-card p-6 sm:p-8 scroll-mt-24 space-y-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="rounded-full bg-[#EBF3FE] text-[#023E8A] px-3 py-1 text-xs font-bold tabular-nums">Langkah 1</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Terima Undangan Kolaborator</h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Sebelum bisa mengirim kode ke repositori tim, kamu perlu menerima undangan sebagai kolaborator terlebih dahulu.
+        Cukup buka akun GitHub kamu di browser, lalu cek ikon lonceng notifikasi di pojok kanan atas atau buka halaman
+        <a href="https://github.com/notifications" target="_blank" rel="noopener noreferrer" class="text-[#023E8A] font-semibold underline underline-offset-2">github.com/notifications</a>.
+      </p>
+
+      <div class="space-y-5">
+        <figure class="space-y-2.5">
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+            <img src="./01-accept-invite_1.png" alt="Halaman Notifications GitHub menampilkan undangan kolaborator sumestawsome/barengan.id" class="w-full h-auto block" />
+          </div>
+          <figcaption class="text-xs sm:text-sm text-slate-600 leading-relaxed px-1">
+            <strong>1a.</strong> Buka halaman Inbox atau Notifications di GitHub untuk melihat undangan masuk ke repositori <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">sumestawsome/barengan.id</code>.
+          </figcaption>
+        </figure>
+
+        <figure class="space-y-2.5">
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+            <img src="./01-accept-invite_2.png" alt="Tombol hijau Accept invitation di halaman undangan GitHub" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="text-xs sm:text-sm text-slate-600 leading-relaxed px-1">
+            <strong>1b.</strong> Klik tombol hijau <strong>Accept invitation</strong> agar akun kamu resmi terdaftar sebagai Collaborator.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LANGKAH 2 -->
+    <section id="langkah-2" class="surface-card p-6 sm:p-8 scroll-mt-24 space-y-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="rounded-full bg-[#EBF3FE] text-[#023E8A] px-3 py-1 text-xs font-bold tabular-nums">Langkah 2</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Download Project (Clone) &amp; Buat Branch Pribadi</h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Setelah undangan diterima, sekarang waktunya menyalin project ke laptop kamu. Buka terminal di VS Code atau Antigravity (di folder tempat kamu biasa menyimpan codingan), lalu jalankan perintah di bawah ini secara berurutan.
+      </p>
+
+      <!-- Code Block 1 -->
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-500">Perintah terminal untuk clone dan membuat branch pribadi</span>
+          <button
+            type="button"
+            class="copy-code-btn clean-btn bg-white border border-slate-300 hover:bg-[#EBF3FE] hover:border-blue-200 text-[#023E8A] px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5"
+            data-target="code-step-2"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin</span>
+          </button>
+        </div>
+        <pre class="code-block-pre"><code id="code-step-2">git clone https://github.com/sumestawsome/barengan.id.git
+cd barengan.id
+git checkout -b be1-seputra</code></pre>
+      </div>
+
+      <!-- Role Branch Reminder Alert -->
+      <div class="rounded-xl bg-[#EBF3FE] text-[#023E8A] p-4 flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i>
+        <div class="text-xs sm:text-sm leading-relaxed">
+          <p class="font-bold mb-1">Jangan lupa ganti nama branch sesuai role kamu:</p>
+          <p>
+            Pada contoh perintah di atas kita memakai <code class="bg-white/80 px-1.5 py-0.5 rounded font-bold">be1-seputra</code>.
+            Silakan sesuaikan dengan role masing-masing:
+            <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">be1-seputra</code>,
+            <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">be2-lesmana</code>,
+            <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">fe1-dina</code>, atau
+            <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">fe2-lauren</code>.
+          </p>
+        </div>
+      </div>
+
+      <figure class="space-y-2.5">
+        <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+          <img src="./02-clone-dan-branch.png" alt="Terminal menjalankan git clone, cd barengan.id, dan git checkout -b be1-seputra" class="w-full h-auto block" loading="lazy" />
+        </div>
+        <figcaption class="text-xs sm:text-sm text-slate-600 leading-relaxed px-1">
+          Buka terminal di VS Code atau Antigravity, jalankan perintah <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">git clone https://github.com/sumestawsome/barengan.id.git</code>, masuk ke foldernya dengan <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">cd barengan.id</code>, lalu buat branch pribadi dengan <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">git checkout -b be1-seputra</code>.
+        </figcaption>
+      </figure>
+
+      <!-- Optional Case Multi Account -->
+      <div class="rounded-xl bg-amber-50 text-amber-900 p-5 space-y-4">
+        <div class="flex items-start gap-3">
+          <i data-lucide="alert-circle" class="w-5 h-5 shrink-0 mt-0.5 text-amber-700"></i>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-white/80 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold">Catatan Opsional</span>
+              <h3 class="text-sm sm:text-base font-bold">Jika di Satu Laptop Dipakai Lebih dari Satu Akun GitHub</h3>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-amber-900/90">
+              Kalau di laptop kamu sebelumnya sudah ada akun GitHub lain yang login (misalnya akun lama atau akun kantor), jalankan tiga baris perintah tambahan ini di dalam folder <code class="bg-white/70 px-1.5 py-0.5 rounded font-semibold">barengan.id</code> supaya nama pengirim commit dan login browser tidak tertukar dengan akun lain.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-amber-800">Atur identitas Git khusus folder proyek ini</span>
+            <button
+              type="button"
+              class="copy-code-btn clean-btn bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5"
+              data-target="code-step-2-multi"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre class="code-block-pre"><code id="code-step-2-multi">git config user.name "UsernameGitHubKamu"
+git config user.email "email.github.kamu@contoh.com"
+git config credential.useHttpPath true</code></pre>
+        </div>
+
+        <figure class="space-y-2.5">
+          <div class="rounded-xl border border-amber-200 overflow-hidden bg-white">
+            <img src="./02-clone-dan-branch_case_banyak_akun.png" alt="Konfigurasi git config user.name, user.email, dan credential.useHttpPath true di terminal" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="text-xs sm:text-sm text-amber-900/90 leading-relaxed px-1">
+            Khusus jika di satu laptop dipakai lebih dari satu akun GitHub, atur identitas lokal lewat <code class="bg-white/70 px-1.5 py-0.5 rounded font-semibold">git config user.name</code>, <code class="bg-white/70 px-1.5 py-0.5 rounded font-semibold">git config user.email</code>, dan <code class="bg-white/70 px-1.5 py-0.5 rounded font-semibold">git config credential.useHttpPath true</code> agar commit tidak tertukar dengan akun lain.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LANGKAH 3 -->
+    <section id="langkah-3" class="surface-card p-6 sm:p-8 scroll-mt-24 space-y-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="rounded-full bg-[#EBF3FE] text-[#023E8A] px-3 py-1 text-xs font-bold tabular-nums">Langkah 3</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Kerjakan Tugas &amp; Simpan File</h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Pastikan di pojok kiri bawah editor kamu sudah aktif nama branch pribadi kamu (misalnya <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">be1-seputra</code>).
+        Setelah itu, silakan buat file baru atau edit kode sesuai daftar tugas role kamu yang ada di portal, lalu tekan <strong>Ctrl + S</strong> untuk menyimpan.
+      </p>
+
+      <figure class="space-y-2.5">
+        <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+          <img src="./03-edit-file-lokal.png" alt="Mengedit file di editor lokal pada branch pribadi dan menyimpan dengan Ctrl + S" class="w-full h-auto block" loading="lazy" />
+        </div>
+        <figcaption class="text-xs sm:text-sm text-slate-600 leading-relaxed px-1">
+          Buat atau edit file sesuai pembagian tugas di portal, lalu simpan perubahan dengan <kbd class="bg-slate-100 border border-slate-300 rounded px-1.5 py-0.5 text-xs font-semibold">Ctrl + S</kbd>.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- LANGKAH 4 -->
+    <section id="langkah-4" class="surface-card p-6 sm:p-8 scroll-mt-24 space-y-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="rounded-full bg-[#EBF3FE] text-[#023E8A] px-3 py-1 text-xs font-bold tabular-nums">Langkah 4</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Kirim Perubahan ke GitHub (Commit &amp; Push)</h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Kalau pekerjaan kamu sudah beres atau siap disimpan ke GitHub, kumpulkan semua perubahan yang barusan kamu buat, beri catatan singkat apa yang dikerjakan, lalu dorong (<em>push</em>) branch kamu ke GitHub.
+      </p>
+
+      <!-- Code Block 4 -->
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-500">Perintah untuk mencatat perubahan dan mengirim ke GitHub</span>
+          <button
+            type="button"
+            class="copy-code-btn clean-btn bg-white border border-slate-300 hover:bg-[#EBF3FE] hover:border-blue-200 text-[#023E8A] px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5"
+            data-target="code-step-4"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin</span>
+          </button>
+        </div>
+        <pre class="code-block-pre"><code id="code-step-4">git add .
+git commit -m "feat(be1): deskripsi singkat tugas yang dikerjakan"
+git push -u origin be1-seputra</code></pre>
+      </div>
+
+      <!-- Reminder Alert -->
+      <div class="rounded-xl bg-[#EBF3FE] text-[#023E8A] p-4 flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i>
+        <p class="text-xs sm:text-sm leading-relaxed">
+          Ganti bagian <code class="bg-white/80 px-1.5 py-0.5 rounded font-bold">be1-seputra</code> pada perintah <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">git push</code> sesuai branch role masing-masing (<code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">be1-seputra</code>, <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">be2-lesmana</code>, <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">fe1-dina</code>, atau <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">fe2-lauren</code>).
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <figure class="space-y-2">
+            <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+              <img src="./04-auth-browser.png" alt="Pop-up Connect to GitHub dengan tombol Sign in with your browser" class="w-full h-auto block" loading="lazy" />
+            </div>
+            <figcaption class="text-xs text-slate-600 leading-relaxed px-1">
+              <strong>4a.</strong> Jika baru pertama kali melakukan <code class="bg-slate-100 text-[#023E8A] px-1 py-0.5 rounded font-semibold">git push</code>, akan muncul pop-up <strong>Connect to GitHub</strong>. Klik <strong>Sign in with your browser</strong>.
+            </figcaption>
+          </figure>
+          <figure class="space-y-2">
+            <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+              <img src="./04-auth-browser_2.png" alt="Halaman browser menampilkan pesan Authentication Succeeded" class="w-full h-auto block" loading="lazy" />
+            </div>
+            <figcaption class="text-xs text-slate-600 leading-relaxed px-1">
+              <strong>4b.</strong> Izinkan akses di browser hingga muncul tulisan <strong>Authentication Succeeded</strong>, lalu kembali ke terminal.
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="space-y-2.5">
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+            <img src="./05-git-push-terminal.png" alt="Output terminal ketika git push -u origin be1-seputra berhasil" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="text-xs sm:text-sm text-slate-600 leading-relaxed px-1">
+            <strong>4c.</strong> Contoh tampilan terminal ketika <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">git add .</code>, <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">git commit -m "..."</code>, dan <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">git push -u origin be1-seputra</code> berhasil mengirim branch baru ke GitHub.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LANGKAH 5 -->
+    <section id="langkah-5" class="surface-card p-6 sm:p-8 scroll-mt-24 space-y-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="rounded-full bg-[#EBF3FE] text-[#023E8A] px-3 py-1 text-xs font-bold tabular-nums">Langkah 5</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Ajukan Penggabungan Kode (Pull Request ke <code class="text-[#023E8A]">dev</code>)</h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Setelah berhasil push, kode kamu sudah masuk di GitHub pada branch pribadi kamu. Langkah terakhir supaya kode itu bergabung dengan pekerjaan teman tim yang lain adalah membuat <strong>Pull Request</strong> yang diarahkan ke branch <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">dev</code>.
+      </p>
+
+      <div class="space-y-5">
+        <figure class="space-y-2.5">
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+            <img src="./06-banner-compare-pr.png" alt="Banner kuning di GitHub dengan tombol hijau Compare and pull request" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="text-xs sm:text-sm text-slate-600 leading-relaxed px-1">
+            <strong>5a.</strong> Buka halaman GitHub <a href="https://github.com/sumestawsome/barengan.id" target="_blank" rel="noopener noreferrer" class="text-[#023E8A] font-semibold underline underline-offset-2">sumestawsome/barengan.id</a>, lalu klik tombol hijau <strong>Compare &amp; pull request</strong> pada banner kuning yang muncul.
+          </figcaption>
+        </figure>
+
+        <figure class="space-y-2.5">
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+            <img src="./07-form-create-pr.png" alt="Form Create pull request dengan arah base: dev dari compare: be1-seputra" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="text-xs sm:text-sm text-slate-600 leading-relaxed px-1">
+            <strong>5b.</strong> Pastikan arah panah sudah benar yaitu <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">base: dev</code> &larr; <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">compare: be1-seputra</code> (ganti sesuai branch kamu), isi judul dan deskripsi singkat tugas yang dikerjakan, lalu klik <strong>Create pull request</strong>.
+          </figcaption>
+        </figure>
+
+        <figure class="space-y-2.5">
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+            <img src="./08-pr-open-terkirim.png" alt="Tampilan Pull Request berstatus Open yang siap di-review dan di-merge oleh Leader" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="text-xs sm:text-sm text-slate-600 leading-relaxed px-1">
+            <strong>5c.</strong> Pull Request berstatus <strong>Open</strong> sudah terkirim dan siap diperiksa lalu di-merge oleh Leader ke branch <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">dev</code>.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PENUTUP: RUTINITAS HARIAN -->
+    <section id="rutinitas-harian" class="surface-card p-6 sm:p-8 scroll-mt-24 space-y-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          Bagian Penutup
+        </span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Rutinitas Harian Sebelum Mulai Ngoding</h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Di hari-hari berikutnya, kamu <strong>tidak perlu melakukan <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">git clone</code> lagi</strong>.
+        Project sudah ada di laptop kamu. Cukup buka folder <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">barengan.id</code> di branch pribadi masing-masing, lalu jalankan perintah tarik update di bawah ini sebelum mulai ngoding agar kode terbaru dari anggota tim lain ikut masuk ke laptop kamu.
+      </p>
+
+      <div class="space-y-4">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-500">1. Sebelum mulai ngoding (tarik update terbaru dari tim)</span>
+            <button
+              type="button"
+              class="copy-code-btn clean-btn bg-white border border-slate-300 hover:bg-[#EBF3FE] hover:border-blue-200 text-[#023E8A] px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5"
+              data-target="code-daily-pull"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre class="code-block-pre"><code id="code-daily-pull">git pull origin dev</code></pre>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-500">2. Setelah selesai ngoding (simpan, kirim ke branch kamu, lalu buat PR ke dev)</span>
+            <button
+              type="button"
+              class="copy-code-btn clean-btn bg-white border border-slate-300 hover:bg-[#EBF3FE] hover:border-blue-200 text-[#023E8A] px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5"
+              data-target="code-daily-push"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre class="code-block-pre"><code id="code-daily-push">git add .
+git commit -m "feat(be1): lanjutkan tugas hari ini"
+git push -u origin be1-seputra</code></pre>
+        </div>
+      </div>
+
+      <!-- Callout SOP Wajib Setiap Habis Pull -->
+      <div class="rounded-xl bg-amber-50 border border-amber-200 text-amber-950 p-5 space-y-4">
+        <div class="flex items-start gap-3">
+          <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5 text-amber-700"></i>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-white/80 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold">SOP Wajib Tim</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-amber-950">Aturan Wajib Setiap Habis git pull origin dev</h3>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-amber-900">
+              Baik tim Backend (BE-1, BE-2) maupun Frontend (FE-1, FE-2) wajib menjalankan 3 langkah ini supaya database MySQL lokal selalu punya tabel terbaru serta akun/produk dummy yang utuh:
+            </p>
+          </div>
+        </div>
+
+        <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-amber-950 leading-relaxed">
+          <li>
+            <code class="bg-white/80 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">git pull origin dev</code>
+            <span class="text-amber-900"> (di root folder project)</span>
+          </li>
+          <li>
+            <code class="bg-white/80 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">cd backend &amp;&amp; php artisan migrate:fresh --seed</code>
+            <span class="text-amber-900"> (agar tabel baru &amp; data dummy langsung ter-update di MySQL lokal)</span>
+          </li>
+          <li>
+            <span class="text-amber-900">Jalankan </span>
+            <code class="bg-white/80 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">php artisan serve</code>
+            <span class="text-amber-900"> (port 8000) &amp; </span>
+            <code class="bg-white/80 text-[#023E8A] px-1.5 py-0.5 rounded font-semibold">npm run dev</code>
+            <span class="text-amber-900"> (port 5173)</span>
+          </li>
+        </ol>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-amber-800">Salin cepat perintah sinkronisasi lokal</span>
+            <button
+              type="button"
+              class="copy-code-btn clean-btn bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5"
+              data-target="code-sop-pull-migrate"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre class="code-block-pre"><code id="code-sop-pull-migrate">git pull origin dev
+cd backend && php artisan migrate:fresh --seed
+php artisan serve</code></pre>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-emerald-50 text-emerald-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4">
+        <div class="text-xs sm:text-sm leading-relaxed">
+          <strong>Catatan singkat:</strong> Ingat selalu cek nama branch pribadi kamu (<code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">be1-seputra</code>, <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">be2-lesmana</code>, <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">fe1-dina</code>, atau <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">fe2-lauren</code>) sebelum mengetik <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">git push</code>, dan selalu arahkan Pull Request ke branch <code class="bg-white/80 px-1.5 py-0.5 rounded font-semibold">dev</code>.
+        </div>
+        <a
+          href="./index.html"
+          class="clean-btn inline-flex items-center justify-center gap-2 bg-[#023E8A] hover:bg-[#022F6B] text-white h-10 px-4 text-xs sm:text-sm font-semibold shrink-0"
+        >
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Kembali ke Portal Timeline</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-4xl w-full mx-auto px-4 sm:px-6 pb-8 pt-2 text-center text-xs text-slate-500">
+    <strong>Barengan.id</strong> (Sumestawsome) • Panduan Kolaborasi GitHub • Branch Integrasi:
+    <code class="bg-white border border-slate-200 px-1.5 py-0.5 rounded text-[#023E8A] font-semibold">dev</code>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      function showToast(message) {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+        const el = document.createElement("div");
+        el.className = "pointer-events-auto rounded-xl border border-emerald-200 bg-white text-slate-800 px-4 py-3 text-xs font-semibold shadow-sm flex items-center gap-2.5";
+        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><span>' + message + "</span>";
+        container.appendChild(el);
+        setTimeout(function () {
+          el.remove();
+        }, 2600);
+      }
+
+      document.querySelectorAll(".copy-code-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-target");
+          var codeEl = document.getElementById(targetId);
+          if (!codeEl) return;
+          var text = codeEl.textContent || "";
+
+          var labelSpan = btn.querySelector("span");
+          var origLabel = labelSpan ? labelSpan.textContent : "Salin";
+
+          function markCopied() {
+            if (labelSpan) labelSpan.textContent = "Tersalin!";
+            showToast("Perintah berhasil disalin ke clipboard.");
+            setTimeout(function () {
+              if (labelSpan) labelSpan.textContent = origLabel;
+            }, 1500);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              fallbackCopy(text, markCopied);
+            });
+          } else {
+            fallbackCopy(text, markCopied);
+          }
+        });
+      });
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          cb();
+        } catch (_) {}
+        ta.remove();
+      }
+    })();
+  </script>
+</body>
+</html>

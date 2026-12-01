@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Progres &amp; Hasil Tes Barengan.id | Portal Timeline</title>
+
+  <!-- Google Fonts: Sora (Font Tunggal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sora', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#023E8A',
+              hover: '#022F6B',
+              soft: '#EBF3FE',
+            },
+            canvas: '#F4F6F9',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./css/custom.css" />
+</head>
+<body class="bg-[#F4F6F9] text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Navbar -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[#023E8A] text-white flex items-center justify-center font-extrabold text-base shrink-0">
+          B
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 whitespace-nowrap">
+              Barengan<span class="text-[#023E8A]">.id</span>
+            </span>
+            <span class="hidden sm:inline-flex rounded-full bg-[#EBF3FE] text-[#023E8A] px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+              Blog Progres
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="./tutorial1.html"
+          class="hidden sm:inline-flex clean-btn items-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 h-9 px-3 text-xs font-semibold shrink-0"
+        >
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          <span>Panduan Tim</span>
+        </a>
+        <a
+          href="./index.html"
+          class="clean-btn inline-flex items-center gap-2 bg-[#023E8A] hover:bg-[#022F6B] text-white h-9 px-3.5 text-xs sm:text-sm font-semibold shrink-0"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Kembali ke Portal Timeline</span>
+          <span class="sm:hidden">Portal</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Blog Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+    <!-- Hero Article Intro -->
+    <article class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EBF3FE] text-[#023E8A] px-3 py-1 text-xs font-semibold">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+          Diperbarui: 30 November 2026
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-800 px-3 py-1 text-xs font-semibold">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          Tahap Integrasi Inti
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-snug">
+        Laporan Progres Barengan.id: Sudah Sampai Mana Pengembangan Website Kita?
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Halo semuanya! Anggap halaman ini seperti catatan harian proyek kita. Di sini kita merangkum seberapa jauh website patungan langganan digital
+        <strong>Barengan.id</strong> sudah dibuat dan langsung dicoba di browser dari awal sampai halaman admin.
+        Penjelasannya ditulis sesantai mungkin tanpa bahasa pemrograman yang bikin pusing—kalau pun ada istilah seperti
+        <strong>database</strong> (gudang tempat menyimpan semua data) atau <strong>API</strong> (jembatan pengirim data antara tampilan web dan server),
+        semuanya langsung dijelaskan artinya dengan contoh nyata.
+      </p>
+
+      <!-- Main Combined Progress Card -->
+      <div class="rounded-xl bg-[#EBF3FE] border border-blue-200/80 p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[#023E8A]">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            <h2 class="text-sm sm:text-base font-extrabold">
+              Progres Gabungan Proyek: 59,4% Selesai (19 dari 32 Tugas)
+            </h2>
+          </div>
+          <span class="rounded-full bg-white text-[#023E8A] px-3 py-0.5 text-xs font-bold tabular-nums">
+            19 / 32 Task
+          </span>
+        </div>
+
+        <div class="w-full h-3.5 bg-white rounded-full overflow-hidden border border-blue-200/70">
+          <div class="h-full bg-[#023E8A] rounded-full transition-all duration-500" style="width: 59.4%"></div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#023E8A]/90 leading-relaxed">
+          Lebih dari setengah perjalanan sudah beres! Bagian etalase depan, asisten AI, keranjang pesan (<em>checkout</em>), serta halaman admin dasar sudah bisa dibuka dan diuji langsung, sambil kita mencatat beberapa temuan kecil agar bisa langsung dipoles sebelum tahap berikutnya.
+        </p>
+      </div>
+    </article>
+
+    <!-- Per-Role Progress Breakdown -->
+    <section class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+          Pembagian Progres per Anggota Tim
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500">
+          Setiap anggota tim punya porsi tugas masing-masing, mulai dari dapur server di belakang layar hingga tampilan yang dilihat pengguna.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Project Leader -->
+        <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 md:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-[#EFF6FF] text-[#023E8A] px-2.5 py-0.5 text-xs font-bold">LEADER</span>
+              <span class="text-sm font-bold text-slate-900">Project Leader (Agus)</span>
+            </div>
+            <span class="text-xs font-bold text-[#023E8A] tabular-nums">6 / 8 tugas — 75%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-[#023E8A] rounded-full" style="width: 75%"></div>
+          </div>
+          <p class="text-xs text-slate-600">
+            Arsitektur, Desain UI, &amp; 2 Fitur AI (Chatbot Pembeli + Pembuat Deskripsi Produk Otomatis).
+          </p>
+        </div>
+
+        <!-- BE1 -->
+        <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-sky-50 text-sky-700 px-2.5 py-0.5 text-xs font-bold">BE-1</span>
+              <span class="text-sm font-bold text-slate-900">Backend 1 (SeputraUtama)</span>
+            </div>
+            <span class="text-xs font-bold text-sky-700 tabular-nums">4 / 6 tugas — 66,7%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-sky-600 rounded-full" style="width: 66.7%"></div>
+          </div>
+          <p class="text-xs text-slate-600">
+            Login, Katalog Produk, &amp; Data Admin (kategori, paket harga, FAQ, dan statistik dashboard).
+          </p>
+        </div>
+
+        <!-- BE2 -->
+        <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-0.5 text-xs font-bold">BE-2</span>
+              <span class="text-sm font-bold text-slate-900">Backend 2 (LesmanaBren)</span>
+            </div>
+            <span class="text-xs font-bold text-emerald-700 tabular-nums">3 / 6 tugas — 50%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-emerald-600 rounded-full" style="width: 50%"></div>
+          </div>
+          <p class="text-xs text-slate-600">
+            Kunci Slot Patungan, Checkout, &amp; Cek Bukti Bayar (termasuk buku catatan saldo dompet).
+          </p>
+        </div>
+
+        <!-- FE1 -->
+        <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-indigo-50 text-indigo-700 px-2.5 py-0.5 text-xs font-bold">FE-1</span>
+              <span class="text-sm font-bold text-slate-900">Frontend 1 (Dina)</span>
+            </div>
+            <span class="text-xs font-bold text-indigo-700 tabular-nums">3 / 6 tugas — 50%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-600 rounded-full" style="width: 50%"></div>
+          </div>
+          <p class="text-xs text-slate-600">
+            Halaman Depan Pembeli, Detail Produk, &amp; Checkout (menghadang tamu yang belum login agar masuk akun dulu).
+          </p>
+        </div>
+
+        <!-- FE2 -->
+        <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-amber-50 text-amber-700 px-2.5 py-0.5 text-xs font-bold">FE-2</span>
+              <span class="text-sm font-bold text-slate-900">Frontend 2 (Lauren)</span>
+            </div>
+            <span class="text-xs font-bold text-amber-700 tabular-nums">3 / 6 tugas — 50%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-amber-600 rounded-full" style="width: 50%"></div>
+          </div>
+          <p class="text-xs text-slate-600">
+            Halaman Admin &amp; Antrean Verifikasi Pembayaran (mengelola produk, kategori, dan memeriksa bukti transfer).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story & 8 Screenshot Gallery -->
+    <section class="space-y-4">
+      <div class="surface-card p-6 sm:p-8 space-y-2">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#EBF3FE] text-[#023E8A] px-3 py-1 text-xs font-semibold">
+          <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+          <span>Hasil Uji Coba Langsung di Browser</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Cerita Perkembangan &amp; 8 Bukti Tangkapan Layar
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Kami menguji langsung seluruh halaman yang sudah selesai di browser asli. Klik gambar mana saja kalau ingin memperbesar tampilannya!
+        </p>
+      </div>
+
+      <!-- Card 1 -->
+      <article class="surface-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#023E8A] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">1</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Standar Desain &amp; Komponen UI (/dev/ui)</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            Sudah Berjalan Baik
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Oh, bagian pondasi tampilan ini sudah jadi dengan sangat rapi! Ibarat buku panduan seragam sekolah, semua tombol, warna biru khas
+          <code class="bg-slate-100 text-[#023E8A] px-1.5 py-0.5 rounded text-xs font-semibold">#023E8A</code>, huruf <strong>Sora</strong>,
+          kartu bersih bertepi tipis, dan lencana status sudah disiapkan seragam di halaman khusus <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">/dev/ui</code>. Hasilnya, halaman pembeli dan halaman admin terlihat kompak dan tidak error sama sekali saat dibuka.
+        </p>
+        <button type="button" class="lightbox-trigger group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left cursor-zoom-in" data-index="0">
+          <img src="./assets/screenshots/01-design-system.png" alt="Standar Desain Sistem /dev/ui Barengan.id" class="w-full h-auto object-cover" loading="lazy" />
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#023E8A] px-4 py-2.5 bg-white border-t border-slate-200 w-full">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            Klik gambar untuk memperbesar (01-design-system.png)
+          </span>
+        </button>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="surface-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#023E8A] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Halaman Depan &amp; Katalog Produk (/ &amp; /catalog)</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-800 px-3 py-1 text-xs font-semibold">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+            Ada Catatan Perbaikan
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Bagian etalase depan ini sudah bisa mencari dan menyaring layanan patungan seperti Canva Pro Team, Spotify Family, Netflix UHD, dan CapCut Pro berdasarkan kategori maupun cara aksesnya. <strong>Catatan kecil yang ditemukan saat tes:</strong> harga di kartu halaman depan masih tertulis
+          <strong class="text-slate-900">Rp 0</strong> (karena tampilan kartu belum membaca harga dari daftar paket di dalamnya) dan gambar sampul produk masih kosong belum diisi.
+        </p>
+        <button type="button" class="lightbox-trigger group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left cursor-zoom-in" data-index="1">
+          <img src="./assets/screenshots/02-home-catalog.png" alt="Halaman Katalog Produk Barengan.id" class="w-full h-auto object-cover" loading="lazy" />
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#023E8A] px-4 py-2.5 bg-white border-t border-slate-200 w-full">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            Klik gambar untuk memperbesar (02-home-catalog.png)
+          </span>
+        </button>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="surface-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#023E8A] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Halaman Detail Produk, Judul SEO &amp; Grup Terbuka (/products/:slug)</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            Sudah Berjalan Baik
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Begitu salah satu produk diklik, halaman detailnya sudah lengkap banget! Judul tab browser otomatis berganti sesuai produk yang dibuka, harga paket per orang muncul dengan benar (misalnya <strong>Rp 15.000/slot</strong> untuk Canva 1 Bulan dan <strong>Rp 45.000/slot</strong> untuk Netflix UHD), cara pakainya jelas, sisa kursi grup yang terbuka terlihat rapi, dan tersedia tombol untuk meminta grup baru bila belum ada grup yang buka.
+        </p>
+        <button type="button" class="lightbox-trigger group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left cursor-zoom-in" data-index="2">
+          <img src="./assets/screenshots/03-product-detail.png" alt="Halaman Detail Produk Canva Pro Team" class="w-full h-auto object-cover" loading="lazy" />
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#023E8A] px-4 py-2.5 bg-white border-t border-slate-200 w-full">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            Klik gambar untuk memperbesar (03-product-detail.png)
+          </span>
+        </button>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="surface-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#023E8A] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">4</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Asisten Chat AI di Pojok Layar (ChatWidget)</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            Sudah Berjalan Baik
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Tombol <strong>Tanya AI</strong> di pojok kanan bawah sudah aktif dan pintar! Saat kami coba tanya harga dan ketersediaan paket Canva Pro, asisten AI langsung menjawab persis sesuai isi gudang data (<strong>Rp 15.000</strong> dan <strong>Rp 40.000</strong>, plus kartu rekomendasi yang bisa diklik). Saat ditanya apakah pengembalian dana (<em>refund</em>) bisa ditarik tunai, AI dengan tegas menjawab sesuai aturan bahwa saldo dompet hanya bisa dipakai belanja di platform.
+        </p>
+        <button type="button" class="lightbox-trigger group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left cursor-zoom-in" data-index="3">
+          <img src="./assets/screenshots/04-ai-chatbot.png" alt="Pengujian Asisten AI Chatbot Frontpage" class="w-full h-auto object-cover" loading="lazy" />
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#023E8A] px-4 py-2.5 bg-white border-t border-slate-200 w-full">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            Klik gambar untuk memperbesar (04-ai-chatbot.png)
+          </span>
+        </button>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="surface-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#023E8A] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">5</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Penghadangan Tamu &amp; Halaman Checkout (/checkout)</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            Sudah Berjalan Baik
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Alur pemesanan sudah berjalan mulus seperti antrean kasir yang tertib: kalau pengunjung belum masuk akun (*login*) lalu klik gabung grup, website menyimpan pilihan ID grupnya saja dengan aman, mengarahkan ke halaman <em>login</em>, lalu setelah berhasil masuk langsung mengembalikan ke halaman <em>checkout</em>. Di sana tersedia pilihan bayar Transfer Bank atau Saldo Dompet (yang otomatis dikunci kalau saldonya kurang) beserta kotak centang persetujuan aturan refund.
+        </p>
+        <button type="button" class="lightbox-trigger group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left cursor-zoom-in" data-index="4">
+          <img src="./assets/screenshots/05-checkout-flow.png" alt="Alur Halaman Checkout Barengan.id" class="w-full h-auto object-cover" loading="lazy" />
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#023E8A] px-4 py-2.5 bg-white border-t border-slate-200 w-full">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            Klik gambar untuk memperbesar (05-checkout-flow.png)
+          </span>
+        </button>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="surface-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#023E8A] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">6</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Ruang Kerja Admin &amp; Pengelolaan Data Master (/admin)</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            Sudah Berjalan Baik
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Begitu masuk memakai akun Admin, tampilan ruang kontrol pengelola langsung terbuka dengan kartu ringkasan angka produk aktif, bukti bayar yang menunggu, top-up saldo, grup aktif, dan komplain. Semua menu pengelolaan data (Kategori, Produk, Paket Harga, serta Tanya-Jawab/FAQ) juga bisa dibuka dan mengambil data asli dari server dengan lancar.
+        </p>
+        <button type="button" class="lightbox-trigger group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left cursor-zoom-in" data-index="5">
+          <img src="./assets/screenshots/06-admin-dashboard-master.png" alt="Dashboard Admin Barengan.id" class="w-full h-auto object-cover" loading="lazy" />
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#023E8A] px-4 py-2.5 bg-white border-t border-slate-200 w-full">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            Klik gambar untuk memperbesar (06-admin-dashboard-master.png)
+          </span>
+        </button>
+      </article>
+
+      <!-- Card 7 -->
+      <article class="surface-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#023E8A] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">7</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">AI Pembuat Deskripsi Produk Otomatis (/admin/products/new)</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-800 px-3 py-1 text-xs font-semibold">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+            Ada Catatan Perbaikan
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Fitur asisten AI untuk membantu admin menulis deskripsi produk, cara pakai, FAQ, dan judul pencarian Google sudah berhasil mengisi kolom formulir secara otomatis tanpa menebak harga (harga &amp; kapasitas tetap diisi manual oleh admin). <strong>Catatan di lapangan:</strong> saat langsung menekan tombol <strong>Simpan Produk</strong>, muncul peringatan umum <code class="bg-red-50 text-red-700 px-1.5 py-0.5 rounded text-xs font-semibold">"Validasi gagal."</code> karena pilihan kategori belum dipilih (dan AI tidak mengisinya otomatis), selain itu teks hasil AI masih keluar dalam Bahasa Inggris dengan simbol bintang <code class="bg-slate-100 px-1 rounded text-xs">**</code> mentah di kolom teks.
+        </p>
+        <button type="button" class="lightbox-trigger group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left cursor-zoom-in" data-index="6">
+          <img src="./assets/screenshots/07-admin-ai-product-validation.png" alt="AI Product Generator dan Error Validasi 422" class="w-full h-auto object-cover" loading="lazy" />
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#023E8A] px-4 py-2.5 bg-white border-t border-slate-200 w-full">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            Klik gambar untuk memperbesar (07-admin-ai-product-validation.png)
+          </span>
+        </button>
+      </article>
+
+      <!-- Card 8 -->
+      <article class="surface-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#023E8A] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">8</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Antrean Pemeriksaan Bukti Transfer Admin (/admin/verifications)</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-red-50 text-red-700 px-3 py-1 text-xs font-semibold">
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+            Ada Catatan Perbaikan
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Tampilan antrean pemeriksaan bukti transfer Admin (termasuk tombol intip gambar bukti, lencana peringatan bukti ganda, serta tombol setujui/tolak) sudah jadi. Khusus antrean isi saldo (<em>top-up</em>) sudah berjalan normal. <strong>Namun untuk antrean bukti pesanan:</strong> datanya masih gagal dimuat (error 500 dari server) karena ada kekeliruan kecil penulisan nama kolom <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-semibold">status</code> pada perintah pencarian <em>database</em> (<em>query</em>) di backend sehingga MySQL bingung harus membaca kolom <em>status</em> milik tabel yang mana—masalah ini sangat mudah dibereskan pada perbaikan tahap berikutnya.
+        </p>
+        <button type="button" class="lightbox-trigger group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left cursor-zoom-in" data-index="7">
+          <img src="./assets/screenshots/08-admin-verifications.png" alt="Halaman Antrean Verifikasi Pembayaran Admin" class="w-full h-auto object-cover" loading="lazy" />
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#023E8A] px-4 py-2.5 bg-white border-t border-slate-200 w-full">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            Klik gambar untuk memperbesar (08-admin-verifications.png)
+          </span>
+        </button>
+      </article>
+    </section>
+
+    <!-- Next Roadmap -->
+    <section class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#EBF3FE] text-[#023E8A] px-3 py-1 text-xs font-semibold">
+          <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
+          <span>13 Tugas Tersisa</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+          Apa yang Akan Dikerjakan Selanjutnya?
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Setelah merapikan 3 temuan dari uji coba di atas, seluruh tim akan menuntaskan 13 tugas tersisa menuju target rilis final:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-xl bg-[#F4F6F9] border border-slate-200 p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-[#023E8A] inline-flex items-center justify-center shrink-0">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+          </span>
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold text-slate-900">Brankas Akun Aman (Credential Vault)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Pembuatan brankas akun terenkripsi agar email dan kata sandi layanan patungan hanya dibuka untuk anggota yang sudah lunas dan grupnya aktif.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#F4F6F9] border border-slate-200 p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-[#023E8A] inline-flex items-center justify-center shrink-0">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+          </span>
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold text-slate-900">Pengingat Waktu &amp; Auto-Refund</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Mesin otomatis tiap menit yang menghitung tenggat pembayaran dan langsung mengembalikan saldo 100% bila kuota grup tidak penuh.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#F4F6F9] border border-slate-200 p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-[#023E8A] inline-flex items-center justify-center shrink-0">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+          </span>
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold text-slate-900">Riwayat Pesanan, Dompet &amp; Keluhan</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Halaman lengkap bagi pembeli untuk memantau status pesanan, unggah bukti bayar, isi saldo dompet, dan kirim tiket keluhan.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#F4F6F9] border border-slate-200 p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-[#023E8A] inline-flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </span>
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold text-slate-900">Kelola Grup Admin &amp; Uji 8 Skenario</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Halaman pembagian akses grup dan catatan aktivitas admin, ditutup dengan simulasi penuh 8 skenario wajib sebelum presentasi akhir.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-emerald-50 text-emerald-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-xs sm:text-sm leading-relaxed">
+          Ingin mengecek detail jadwal per anggota tim atau membuka panduan kolaborasi GitHub? Kembali ke halaman utama Portal Timeline.
+        </p>
+        <a
+          href="./index.html"
+          class="clean-btn inline-flex items-center justify-center gap-2 bg-[#023E8A] hover:bg-[#022F6B] text-white h-10 px-4 text-xs sm:text-sm font-semibold shrink-0"
+        >
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Buka Portal Timeline</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-4xl w-full mx-auto px-4 sm:px-6 pb-8 pt-2 text-center text-xs text-slate-500">
+    <strong>Barengan.id</strong> (Sumestawsome) • Laporan Progres &amp; Hasil Pengujian Browser • Branch Integrasi:
+    <code class="bg-white border border-slate-200 px-1.5 py-0.5 rounded text-[#023E8A] font-semibold">dev</code>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div
+    id="lightbox-modal"
+    class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="bg-white border border-slate-200 rounded-xl max-w-5xl w-full overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-200">
+        <div class="min-w-0">
+          <p id="lightbox-caption" class="text-xs sm:text-sm font-bold text-slate-900 truncate"></p>
+          <p id="lightbox-counter" class="text-[11px] text-slate-500 tabular-nums"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="lightbox-prev" class="clean-btn h-8 px-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1" title="Sebelumnya">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Sebelumnya</span>
+          </button>
+          <button type="button" id="lightbox-next" class="clean-btn h-8 px-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1" title="Berikutnya">
+            <span class="hidden sm:inline">Berikutnya</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="lightbox-close" class="clean-btn h-8 w-8 bg-slate-100 hover:bg-slate-200 text-slate-700 inline-flex items-center justify-center" aria-label="Tutup pratinjau">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-950 flex-1 overflow-auto flex items-center justify-center p-2 sm:p-4">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-lg" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      var galleryItems = [
+        { src: "./assets/screenshots/01-design-system.png", title: "1. Standar Desain & Komponen UI (/dev/ui)" },
+        { src: "./assets/screenshots/02-home-catalog.png", title: "2. Halaman Depan & Katalog Produk (/catalog)" },
+        { src: "./assets/screenshots/03-product-detail.png", title: "3. Halaman Detail Produk, SEO & Grup Terbuka (/products/:slug)" },
+        { src: "./assets/screenshots/04-ai-chatbot.png", title: "4. Asisten Chat AI di Pojok Layar (ChatWidget)" },
+        { src: "./assets/screenshots/05-checkout-flow.png", title: "5. Penghadangan Tamu & Halaman Checkout (/checkout)" },
+        { src: "./assets/screenshots/06-admin-dashboard-master.png", title: "6. Ruang Kerja Admin & Data Master (/admin)" },
+        { src: "./assets/screenshots/07-admin-ai-product-validation.png", title: "7. AI Pembuat Deskripsi Produk & Catatan Validasi (/admin/products/new)" },
+        { src: "./assets/screenshots/08-admin-verifications.png", title: "8. Antrean Pemeriksaan Bukti Transfer Admin (/admin/verifications)" }
+      ];
+
+      var modal = document.getElementById("lightbox-modal");
+      var modalImg = document.getElementById("lightbox-img");
+      var modalCaption = document.getElementById("lightbox-caption");
+      var modalCounter = document.getElementById("lightbox-counter");
+      var btnClose = document.getElementById("lightbox-close");
+      var btnPrev = document.getElementById("lightbox-prev");
+      var btnNext = document.getElementById("lightbox-next");
+      var currentIdx = 0;
+
+      function openLightbox(idx) {
+        if (!modal || !galleryItems[idx]) return;
+        currentIdx = idx;
+        var item = galleryItems[idx];
+        modalImg.src = item.src;
+        modalImg.alt = item.title;
+        modalCaption.textContent = item.title;
+        modalCounter.textContent = "Gambar " + (idx + 1) + " dari " + galleryItems.length;
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modalImg.src = "";
+        document.body.style.overflow = "";
+      }
+
+      function showNext() {
+        openLightbox((currentIdx + 1) % galleryItems.length);
+      }
+
+      function showPrev() {
+        openLightbox((currentIdx - 1 + galleryItems.length) % galleryItems.length);
+      }
+
+      document.querySelectorAll(".lightbox-trigger").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          var idx = Number(trigger.getAttribute("data-index") || 0);
+          openLightbox(idx);
+        });
+      });
+
+      if (btnClose) btnClose.addEventListener("click", closeLightbox);
+      if (btnNext) btnNext.addEventListener("click", showNext);
+      if (btnPrev) btnPrev.addEventListener("click", showPrev);
+
+      if (modal) {
+        modal.addEventListener("click", function (event) {
+          if (event.target === modal) {
+            closeLightbox();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (!modal || modal.classList.contains("hidden")) return;
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowRight") showNext();
+        if (event.key === "ArrowLeft") showPrev();
+      });
+    })();
+  </script>
+</body>
+</html>
